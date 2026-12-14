@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - MusicPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { border-bottom: 2px solid #6a0dad; background-color: #0a0a0a !important; }
+        
+        /* Estilos de las tarjetas superiores (KPIs) parecidas a la referencia */
+        .kpi-card { 
+            background-color: #1e1e1e; 
+            border-radius: 10px; 
+            border-left: 4px solid #9932cc;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-5px); border-left-color: #c98cf8; }
+        .kpi-title { font-size: 0.85rem; color: #a0a0a0; text-transform: uppercase; letter-spacing: 1px; }
+        .kpi-value { font-size: 2.5rem; font-weight: bold; color: #f8f9fa; line-height: 1; margin-top: 5px; }
+        .text-purple { color: #c98cf8 !important; }
+        
+        /* Estilos de los paneles inferiores */
+        .action-panel {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+        }
+        .action-header { border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 15px; color: #fff; font-weight: 600; }
+        .btn-gothic { background-color: transparent; border: 1px solid #9932cc; color: #c98cf8; transition: all 0.3s; }
+        .btn-gothic:hover { background-color: #6a0dad; color: #fff; }
+    </style>
+</head>
+<body>
+    <!-- Barra superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3">
+        <a class="navbar-brand fw-bold text-purple" href="#">MusicPro Transporte</a>
+        <div class="ms-auto d-flex align-items-center">
+            <span class="me-3 text-light small d-none d-md-block">Hola, <strong>{{ request.user.username }}</strong></span>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm" style="border-color: #9d0208; color: #ff4d4d;">Cerrar Sesión</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4 px-4">
+        <h4 class="mb-4 fw-bold" style="color: #fff;">Panel de Control <span style="color: #6a0dad;">//</span> Resumen General</h4>
+
+        <!-- FILA SUPERIOR: Tarjetas de Resumen (Como en la pauta oficial) -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card kpi-card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-title">Vehículos en Flota</div>
+                            <div class="kpi-value">{{ total_vehiculos }}</div>
+                        </div>
+                        <h1 class="text-purple m-0">🚙</h1>
+                    </div>
+                    <div class="mt-3 text-success small fw-bold">▲ Unidades registradas</div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card kpi-card p-3" style="border-left-color: #7b2cbf;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-title">Conductores</div>
+                            <div class="kpi-value">{{ total_conductores }}</div>
+                        </div>
+                        <h1 class="m-0" style="color: #7b2cbf;">👤</h1>
+                    </div>
+                    <div class="mt-3 text-success small fw-bold">▲ Personal en sistema</div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card kpi-card p-3" style="border-left-color: #5a189a;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-title">Viajes Históricos</div>
+                            <div class="kpi-value">{{ total_viajes }}</div>
+                        </div>
+                        <h1 class="m-0" style="color: #5a189a;">🛣️</h1>
+                    </div>
+                    <div class="mt-3 text-info small fw-bold">► Operaciones totales</div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card kpi-card p-3" style="border-left-color: #3c096c;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-title">Seguridad</div>
+                            <div class="kpi-value mt-2" style="font-size: 1.5rem;">Activa</div>
+                        </div>
+                        <h1 class="m-0" style="color: #3c096c;">🔐</h1>
+                    </div>
+                    <div class="mt-3 text-warning small fw-bold">Gestión de Accesos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILA INFERIOR: Módulos de Acción y Reportes -->
+        <div class="row g-4">
+            
+            <!-- Bloque Izquierdo: Botones de Gestión -->
+            <div class="col-md-8">
+                <div class="action-panel p-4 h-100 shadow">
+                    <h5 class="action-header">Módulos de Gestión Administrativa</h5>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body text-center p-4">
+                                    <h6 class="text-light fw-bold">Flota de Vehículos</h6>
+                                    <p class="small text-muted mb-4">Administra patentes, marcas, tipos y estados operativos.</p>
+                                    <a href="{% url 'listar_vehiculos' %}" class="btn btn-gothic w-100">Gestionar Vehículos</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body text-center p-4">
+                                    <h6 class="text-light fw-bold">Nómina de Conductores</h6>
+                                    <p class="small text-muted mb-4">Mantención de RUT, tipos de licencias y disponibilidad.</p>
+                                    <a href="{% url 'listar_conductores' %}" class="btn btn-gothic w-100">Gestionar Conductores</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body text-center p-4">
+                                    <h6 class="text-light fw-bold">Logística de Viajes</h6>
+                                    <p class="small text-muted mb-4">Asignación de rutas, asociaciones de carga y estados del viaje.</p>
+                                    <a href="{% url 'listar_viajes' %}" class="btn btn-gothic w-100">Gestionar Viajes</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body text-center p-4">
+                                    <h6 class="text-light fw-bold">Usuarios del Sistema</h6>
+                                    <p class="small text-muted mb-4">Cuentas de administrador y permisos de autenticación.</p>
+                                    <a href="{% url 'listar_usuarios' %}" class="btn btn-gothic w-100">Gestionar Usuarios</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloque Derecho: Acceso a Reportes -->
+            <div class="col-md-4">
+                <div class="action-panel p-4 h-100 d-flex flex-column shadow">
+                    <h5 class="action-header text-purple">Centro de Análisis Avanzado</h5>
+                    <p class="small" style="color: #b3b3b3;">Métricas cruzadas, top de conductores, vehículos más utilizados y estados de las rutas procesadas en tiempo real mediante ORM.</p>
+                    
+                    <!-- Simulación visual de gráfico para hacerlo ver más profesional -->
+                    <div class="bg-dark rounded p-3 mb-4 text-center border flex-grow-1 d-flex flex-column align-items-center justify-content-center" style="border-color: #333 !important;">
+                        <h1 style="color: #6a0dad; font-size: 3.5rem; margin-bottom: 10px;">📊</h1>
+                        <span class="text-secondary small text-uppercase letter-spacing-1">Módulo ORM Activo</span>
+                    </div>
+
+                    <a href="{% url 'reportes' %}" class="btn w-100 text-white" style="background-color: #6a0dad; padding: 12px; font-weight: bold; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(106, 13, 173, 0.4);">
+                        GENERAR REPORTES
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

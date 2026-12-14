@@ -1,0 +1,119 @@
+:root {
+  --bg-main: #0b0b0e;
+  --bg-card: #141419;
+  --bg-input: #1e1e26;
+  --border-subtle: #272732;
+  --purple-primary: #7c3aed;
+  --purple-hover: #6d28d9;
+  --purple-accent: #a78bfa;
+  --text-main: #f4f4f5;
+  --text-secondary: #a1a1aa;
+}
+
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Tarjetas y Contenedores --- */
+.card {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 3px solid #8b5cf6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Mejora de contraste para subtítulos y textos secundarios en modo oscuro */
+.text-muted,
+.card-subtitle,
+small {
+  color: var(--text-secondary) !important;
+}
+
+/* --- Formularios e Inputs --- */
+.form-label,
+label {
+  color: #e4e4e7 !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg-input) !important;
+  border: 1px solid #383846 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 0.85rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25) !important;
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: #71717a !important;
+}
+
+/* --- Botones --- */
+.btn-primary,
+.btn-purple {
+  background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-hover) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 1.2rem;
+  transition: transform 0.1s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-purple:hover {
+  opacity: 0.93;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* --- Tablas y Etiquetas de Estado --- */
+.table {
+  color: var(--text-main) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.table thead th {
+  color: var(--purple-accent) !important;
+  background-color: #18181f !important;
+  border-bottom: 2px solid var(--border-subtle) !important;
+  font-weight: 600;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(139, 92, 246, 0.07) !important;
+}
+
+.badge {
+  white-space: nowrap;
+  padding: 0.4em 0.75em;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* --- Barra de Navegación --- */
+.navbar {
+  background-color: var(--bg-card) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.navbar-brand {
+  color: var(--purple-accent) !important;
+  font-weight: 700;
+}
