@@ -12,7 +12,7 @@ Sistema backend para la gestión de flota, conductores y viajes de **MusicPro Tr
 
 1. **Clonar el repositorio e ingresar al proyecto:**
    ```bash
-   git clone [https://github.com/TU_USUARIO/musicpro-transporte-backend.git](https://github.com/TU_USUARIO/musicpro-transporte-backend.git)
+   git clone [https://github.com/Shini002/musicpro-transporte-backend.git](https://github.com/Shini002/musicpro-transporte-backend.git)
    cd musicpro-transporte-backend
    ```
 
